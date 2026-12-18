@@ -1,0 +1,178 @@
+{
+  "info": {
+    "name": "CampusFix API Collection",
+    "description": "REST API collection for CampusFix Smart Campus Issue Reporting and Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "complaintId", "value": "" },
+    { "key": "staffId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        },
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav@campus.edu\",\n  \"password\": \"Password123!\",\n  \"department\": \"Computer Science\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"aarav@campus.edu\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Users (Admin)",
+      "item": [
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users" }
+        },
+        {
+          "name": "Create Staff Account",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ramesh Kumar\",\n  \"email\": \"ramesh.staff@campus.edu\",\n  \"password\": \"StaffPass123!\",\n  \"department\": \"Electrical & HVAC\",\n  \"role\": \"STAFF\"\n}"
+            },
+            "url": "{{baseUrl}}/users/staff"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Complaints",
+      "item": [
+        {
+          "name": "Create Complaint",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Projector not turning on in Room 204\",\n  \"description\": \"Power indicator blinks red and HDMI input is unresponsive.\",\n  \"category\": \"Classroom Maintenance\",\n  \"location\": \"Academic Block B\",\n  \"room\": \"204\",\n  \"priority\": \"HIGH\"\n}"
+            },
+            "url": "{{baseUrl}}/complaints"
+          }
+        },
+        {
+          "name": "List Complaints",
+          "request": { "method": "GET", "url": "{{baseUrl}}/complaints?page=1&limit=10" }
+        },
+        {
+          "name": "Get Complaint Details",
+          "request": { "method": "GET", "url": "{{baseUrl}}/complaints/{{complaintId}}" }
+        },
+        {
+          "name": "Assign Complaint (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"staffId\": \"{{staffId}}\",\n  \"note\": \"Please inspect before 4 PM.\"\n}"
+            },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/assign"
+          }
+        },
+        {
+          "name": "Update Status (Staff/Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"note\": \"Inspecting projector power unit.\"\n}"
+            },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/status"
+          }
+        },
+        {
+          "name": "Confirm Resolution (Student)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/complaints/{{complaintId}}/confirm" }
+        },
+        {
+          "name": "Reopen Complaint (Student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Issue recurred after 10 minutes.\"\n}"
+            },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/reopen"
+          }
+        },
+        {
+          "name": "Add Comment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Thank you for the quick response!\",\n  \"isInternal\": false\n}"
+            },
+            "url": "{{baseUrl}}/complaints/{{complaintId}}/comments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications & Dashboard",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": { "method": "GET", "url": "{{baseUrl}}/notifications" }
+        },
+        {
+          "name": "Mark All Notifications Read",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/notifications/read-all" }
+        },
+        {
+          "name": "Dashboard Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/summary" }
+        },
+        {
+          "name": "Dashboard Analytics (Admin)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/analytics" }
+        },
+        {
+          "name": "Staff Workload (Admin)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/staff-workload" }
+        }
+      ]
+    }
+  ]
+}
