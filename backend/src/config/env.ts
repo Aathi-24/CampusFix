@@ -15,7 +15,10 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default('7d'),
   CLIENT_URL: z.string().min(1, 'CLIENT_URL is required').default('http://localhost:5173'),
   COOKIE_NAME: z.string().min(1).default('campusfix_token'),
-  COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).optional(),
+  COOKIE_SAMESITE: z.preprocess(
+    (v) => (v === '' ? undefined : v),
+    z.enum(['lax', 'strict', 'none']).optional()
+  ),
   CLOUDINARY_CLOUD_NAME: z.string().optional().default(''),
   CLOUDINARY_API_KEY: z.string().optional().default(''),
   CLOUDINARY_API_SECRET: z.string().optional().default(''),
@@ -50,9 +53,10 @@ if (parsed.data.NODE_ENV === 'production' && !isFirebaseRuntime) {
   }
 }
 
-export const allowedOrigins = parsed.data.CLIENT_URL.split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+export const allowedOrigins = [
+  ...parsed.data.CLIENT_URL.split(',').map((origin) => origin.trim()),
+  ...(process.env.RENDER_EXTERNAL_URL ? [process.env.RENDER_EXTERNAL_URL] : []),
+].filter(Boolean);
 
 export const isServerless = isFirebaseRuntime;
 
