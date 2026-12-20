@@ -1,5 +1,7 @@
 # CampusFix Deployment Guide
 
+> **Deploying to Firebase?** See the dedicated step-by-step guide in [FIREBASE_DEPLOYMENT.md](FIREBASE_DEPLOYMENT.md) for deploying both the React frontend (Firebase Hosting) and Express API (Cloud Functions v2) together.
+
 ## 1. MongoDB Atlas Setup
 1. Create a free M0 cluster in MongoDB Atlas.
 2. Create a database user with read/write permissions.

@@ -18,10 +18,11 @@ export function signAuthToken(user: IUser): string {
 
 export function getAuthCookieOptions(): CookieOptions {
   const isProd = env.NODE_ENV === 'production';
+  const sameSite = env.COOKIE_SAMESITE || (env.COOKIE_NAME === '__session' ? 'lax' : isProd ? 'none' : 'lax');
   return {
     httpOnly: true,
     secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
+    sameSite,
     maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     path: '/',
   };

@@ -30,13 +30,8 @@ export async function login(req: Request, res: Response, next: NextFunction) {
 }
 
 export async function logout(_req: Request, res: Response) {
-  const isProd = env.NODE_ENV === 'production';
-  res.clearCookie(env.COOKIE_NAME, {
-    httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? 'none' : 'lax',
-    path: '/',
-  });
+  const { maxAge: _maxAge, ...clearOptions } = getAuthCookieOptions();
+  res.clearCookie(env.COOKIE_NAME, clearOptions);
   return sendSuccess(res, 200, 'Logged out successfully', null);
 }
 

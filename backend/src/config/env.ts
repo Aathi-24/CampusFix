@@ -13,8 +13,9 @@ const envSchema = z.object({
     .min(16, 'JWT_SECRET must be at least 16 characters')
     .default('dev_fallback_secret_change_in_production_123456'),
   JWT_EXPIRES_IN: z.string().default('7d'),
-  CLIENT_URL: z.string().url('CLIENT_URL must be a valid URL').default('http://localhost:5173'),
+  CLIENT_URL: z.string().min(1, 'CLIENT_URL is required').default('http://localhost:5173'),
   COOKIE_NAME: z.string().min(1).default('campusfix_token'),
+  COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).optional(),
   CLOUDINARY_CLOUD_NAME: z.string().optional().default(''),
   CLOUDINARY_API_KEY: z.string().optional().default(''),
   CLOUDINARY_API_SECRET: z.string().optional().default(''),
@@ -31,7 +32,11 @@ if (!parsed.success) {
   process.exit(1);
 }
 
-if (parsed.data.NODE_ENV === 'production') {
+const isFirebaseRuntime = Boolean(
+  process.env.K_SERVICE || process.env.FUNCTION_TARGET || process.env.FIREBASE_CONFIG
+);
+
+if (parsed.data.NODE_ENV === 'production' && !isFirebaseRuntime) {
   if (!parsed.data.MONGODB_URI) {
     console.error('❌ MONGODB_URI is required in production.');
     process.exit(1);
@@ -44,6 +49,12 @@ if (parsed.data.NODE_ENV === 'production') {
     process.exit(1);
   }
 }
+
+export const allowedOrigins = parsed.data.CLIENT_URL.split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+export const isServerless = isFirebaseRuntime;
 
 export const env = {
   ...parsed.data,

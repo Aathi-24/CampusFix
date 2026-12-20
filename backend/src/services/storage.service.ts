@@ -2,10 +2,12 @@ import crypto from 'crypto';
 import fs from 'fs/promises';
 import path from 'path';
 import { cloudinary } from '../config/cloudinary';
-import { env } from '../config/env';
+import { env, isServerless } from '../config/env';
 import { IAttachment } from '../models/Complaint';
 
-const UPLOADS_DIR = path.resolve(process.cwd(), 'uploads');
+const UPLOADS_DIR = isServerless
+  ? path.join('/tmp', 'uploads')
+  : path.resolve(process.cwd(), 'uploads');
 
 export async function saveAttachment(file: Express.Multer.File): Promise<IAttachment> {
   if (env.isCloudinaryConfigured) {

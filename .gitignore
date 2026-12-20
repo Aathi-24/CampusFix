@@ -5,9 +5,15 @@ node_modules/
 # Environment variables
 .env
 .env.local
+.env.production
 .env.*.local
 */.env
 */.env.local
+*/.env.production
+
+# Firebase
+.firebase/
+.firebaserc
 
 # Build outputs
 dist/

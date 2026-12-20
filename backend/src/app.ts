@@ -3,7 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import path from 'path';
-import { env } from './config/env';
+import { allowedOrigins, env, isServerless } from './config/env';
 import authRoutes from './routes/auth.routes';
 import userRoutes from './routes/user.routes';
 import complaintRoutes from './routes/complaint.routes';
@@ -25,7 +25,13 @@ export function createApp() {
 
   app.use(
     cors({
-      origin: env.CLIENT_URL,
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        callback(new Error(`Origin ${origin} is not allowed by CORS`));
+      },
       credentials: true,
     })
   );
@@ -35,7 +41,10 @@ export function createApp() {
   app.use(cookieParser());
 
   // Serve local uploads when Cloudinary is not configured
-  app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
+  const uploadsDir = isServerless
+    ? path.join('/tmp', 'uploads')
+    : path.resolve(process.cwd(), 'uploads');
+  app.use('/uploads', express.static(uploadsDir));
 
   app.get('/api/health', (_req, res) => {
     res.status(200).json({
