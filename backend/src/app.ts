@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
+import fs from 'fs';
 import path from 'path';
 import { allowedOrigins, env, isServerless } from './config/env';
 import authRoutes from './routes/auth.routes';
@@ -20,6 +21,7 @@ export function createApp() {
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      contentSecurityPolicy: false,
     })
   );
 
@@ -43,7 +45,7 @@ export function createApp() {
   // Serve local uploads when Cloudinary is not configured
   const uploadsDir = isServerless
     ? path.join('/tmp', 'uploads')
-    : path.resolve(process.cwd(), 'uploads');
+    : path.resolve(__dirname, '../uploads');
   app.use('/uploads', express.static(uploadsDir));
 
   app.get('/api/health', (_req, res) => {
@@ -63,7 +65,22 @@ export function createApp() {
   app.use('/api/notifications', notificationRoutes);
   app.use('/api/dashboard', dashboardRoutes);
 
-  app.use(notFoundHandler);
+  // Return JSON 404 for unknown API or upload routes
+  app.use('/api', notFoundHandler);
+  app.use('/uploads', notFoundHandler);
+
+  // Serve built React frontend when present (single-service Render deployment)
+  const frontendDist = path.resolve(__dirname, '../../frontend/dist');
+  const indexHtml = path.join(frontendDist, 'index.html');
+  if (fs.existsSync(indexHtml)) {
+    app.use(express.static(frontendDist));
+    app.get('*', (_req, res) => {
+      res.sendFile(indexHtml);
+    });
+  } else {
+    app.use(notFoundHandler);
+  }
+
   app.use(errorHandler);
 
   return app;

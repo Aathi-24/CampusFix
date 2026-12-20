@@ -7,7 +7,7 @@ import { IAttachment } from '../models/Complaint';
 
 const UPLOADS_DIR = isServerless
   ? path.join('/tmp', 'uploads')
-  : path.resolve(process.cwd(), 'uploads');
+  : path.resolve(__dirname, '../../uploads');
 
 export async function saveAttachment(file: Express.Multer.File): Promise<IAttachment> {
   if (env.isCloudinaryConfigured) {

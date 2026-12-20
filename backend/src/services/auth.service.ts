@@ -18,7 +18,7 @@ export function signAuthToken(user: IUser): string {
 
 export function getAuthCookieOptions(): CookieOptions {
   const isProd = env.NODE_ENV === 'production';
-  const sameSite = env.COOKIE_SAMESITE || (env.COOKIE_NAME === '__session' ? 'lax' : isProd ? 'none' : 'lax');
+  const sameSite = env.COOKIE_SAMESITE || 'lax';
   return {
     httpOnly: true,
     secure: isProd,
