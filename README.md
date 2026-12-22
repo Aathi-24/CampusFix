@@ -6,6 +6,9 @@ CampusFix is a full-stack MERN (MongoDB, Express.js, React, Node.js) + TypeScrip
 
 ---
 
+Live link : https://campusfix-fbrz.onrender.com/
+Demo Link : https://drive.google.com/file/d/13VLsi-fKQMu81VOc0UWIB5ir3MgeGnP0/view?usp=drive_link
+
 ## Problem Statement
 
 Educational institutions often handle campus infrastructure complaints (electrical issues, plumbing, Wi-Fi outages, classroom equipment, furniture, cleanliness) through verbal reports or informal messaging. This leads to:
@@ -191,11 +194,89 @@ Observed result: 4 test files, 6 tests passed (covering login validation/error h
 
 ---
 
-## Code0 AI Development Requirement
+## Code0 AI Development
 
-Five structured Code0 activities are documented in [docs/CODE0_USAGE_LOG.md](docs/CODE0_USAGE_LOG.md) with prompts ready for execution in VS Code using the `frigga.code0` extension. Evidence screenshots should be saved in `docs/code0-evidence/` after running those prompts in VS Code.
+During the development of **CampusFix**, I used **Code0**, a VS Code AI development extension by Frigga Labs, as an AI-powered development assistant to improve productivity, understand the codebase, identify potential issues, and maintain code quality.
 
----
+Rather than relying entirely on AI-generated code, I used Code0 as a collaborative development tool throughout different stages of the project. Its assistance helped me explore implementation approaches, improve existing code, debug issues, and strengthen the overall application architecture.
+
+All AI-assisted suggestions were reviewed, tested, and independently verified before being incorporated into the project.
+
+### 🛠️ Development Activities Using Code0
+
+#### 1. Project Architecture Analysis and Planning
+**Objective:** Understand the application requirements and establish a maintainable project structure.
+
+- Used Code0 to analyze the CampusFix requirements and suggest a modular MERN stack architecture.
+- Explored appropriate separation of concerns between routes, controllers, services, models, and middleware.
+- Used its assistance to identify reusable React components and organize frontend modules.
+- Reviewed the proposed architecture and independently verified that it supported the application's three user roles.
+
+**Outcome:** Established a structured and maintainable project architecture with clearly separated frontend and backend responsibilities.
+
+#### 2. Backend API Development and Database Integration
+**Objective:** Develop reliable REST APIs and integrate MongoDB for application data management.
+
+- Used Code0 to assist with Express.js API implementation and backend logic.
+- Explored Mongoose schema structures for Users, Complaints, Comments, Notifications, and Activity Logs.
+- Used AI assistance to improve request validation, authentication middleware, and error-handling mechanisms.
+- Reviewed API implementation and independently verified database operations and endpoint responses using Postman.
+
+**Outcome:** Implemented modular REST APIs with MongoDB integration, input validation, authentication, and role-based access control.
+
+#### 3. React Component Development and API Integration
+**Objective:** Build reusable frontend components and connect the React application with backend services.
+
+- Used Code0 to assist with developing reusable React components and dashboard layouts.
+- Improved component organization for student, staff, and administrator interfaces.
+- Explored API integration using Axios and server-state management using TanStack Query.
+- Reviewed form handling and validation implementations using React Hook Form and Zod.
+- Independently verified component functionality, API communication, and responsive layouts.
+
+**Outcome:** Developed a consistent, responsive, light-themed user interface with reusable components and functional backend integration.
+
+#### 4. Debugging and Code Refactoring
+**Objective:** Identify implementation issues and improve application reliability.
+
+- Used Code0 to analyze potential bugs in frontend components and backend API workflows.
+- Investigated issues related to authentication, API communication, validation, and database operations.
+- Used AI suggestions to identify possible improvements in error handling and code organization.
+- Reviewed suggested modifications and tested the affected functionality independently.
+- Refactored duplicated logic where appropriate.
+
+**Outcome:** Improved application stability, code readability, error handling, and maintainability.
+
+#### 5. Testing and Code Quality Review
+**Objective:** Improve application quality and verify important functionality.
+
+- Used Code0 to assist with identifying important test scenarios and potential edge cases.
+- Reviewed authentication, complaint management, staff assignment, and role-based access workflows.
+- Used AI assistance to identify areas requiring additional validation and test coverage.
+- Independently executed backend integration tests using Vitest and Supertest.
+- Executed frontend component tests using Vitest and React Testing Library.
+- Verified production builds and TypeScript compilation.
+
+**Outcome:** Successfully completed the implemented automated test suites, with 8 backend tests and 6 frontend tests passing. Both frontend and backend type checks and production builds completed without errors.
+
+### 📌 Summary of Code0 Contributions
+
+| Development Activity | Area | Contribution |
+|---|---|---|
+| Architecture Planning | System Design | Assisted with project structure and architectural decisions |
+| Backend Development | Node.js, Express, MongoDB | Assisted with API development, schemas, and validation |
+| Frontend Development | React, TypeScript | Assisted with component development and API integration |
+| Debugging & Refactoring | Full Stack | Helped investigate issues and improve code quality |
+| Testing & Review | Quality Assurance | Assisted with test scenario identification and code review |
+
+### 💡 Key Takeaways
+
+Using Code0 throughout the CampusFix development process provided valuable experience in incorporating AI-assisted development into a practical full-stack engineering workflow.
+
+It helped accelerate development, explore alternative implementation approaches, identify potential improvements, and strengthen code quality.
+
+More importantly, the experience reinforced the importance of **independent verification, understanding generated code, testing implementation decisions, and maintaining control over the development process**.
+
+Code0 served as a development assistant, while the final implementation decisions, integration, testing, and verification remained part of my development workflow.
 
 ## Known Limitations & Future Enhancements
 
